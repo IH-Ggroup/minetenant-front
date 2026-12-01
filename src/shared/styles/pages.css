@@ -252,8 +252,6 @@
 }
 
 /* 商品説明 */
-
-/* 商品説明 */
 .product-detail__description {
   margin-top: 32px;
   padding: 20px 12px;
@@ -347,9 +345,6 @@
   outline-offset: 3px;
 }
 
-/* ==========================
-   商品詳細画面
-========================== */
 .store-page {
   max-width: 900px;
   width: 100%;
@@ -530,6 +525,171 @@
 .field__error {
   color: #c44b45;
 }
+
+/* ==========================
+   出品入力画面
+========================== */
+
+/* 出品画面全体 */
+.sell-page {
+  width: 100%;
+  max-width: 680;
+  margin: 0 auto;
+  padding-bottom: 100px;
+}
+
+/* 入力フォーム */
+.sell-page .listing-form {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.input{
+  border: 2px solid #b5ac9e;
+  color: #806b55;
+
+}
+/* フォーカス時 */
+.input:focus {
+  border-color: #806b55;
+  outline: none;
+}
+/* プレースホルダ */
+.input::placeholder{
+  color: #a39787;
+}
+
+.textarea{
+  border: 2px solid #b5ac9e;
+  color: #806b55;
+}
+/* フォーカス時 */
+.textarea:focus {
+  border-color: #806b55;
+  outline: none;
+}
+/* プレースホルダ */
+.textarea::placeholder{
+  color: #a39787;
+}
+
+.select{
+  border: 2px solid #b5ac9e;
+  color: #806b55;
+}
+/* フォーカス時 */
+.select:focus {
+  border-color: #806b55;
+  outline: none;
+}
+/* プレースホルダ */
+.select::placeholder{
+  color: #a39787;
+}
+
+.form-actions button{
+  margin: 32px auto 0 auto;
+}
+
+.sell-page .listing-form {
+  border-bottom: none;
+}
+
+/* ==========================
+   出品画面：ステップ表示
+========================== */
+
+/* ステップ全体 */
+.steps {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto 24px;
+}
+
+/* ステップを横並びにする */
+.steps ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* 各ステップ */
+.steps li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-text);
+}
+
+/* ステップ間のバー */
+.steps li::after {
+  content: '';
+  position: absolute;
+  top: 13px;
+  left: calc(50% + 15px);
+  width: calc(100% - 30px);
+  height: 4px;
+  background-color: #c7b99c;
+  z-index: 0;
+}
+/* 進捗バー */
+.sell-page .steps {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto 24px;
+}
+
+/* 最後のステップにはバーを表示しない */
+.steps li:last-child::after {
+  display: none;
+}
+
+/* 完了したステップから伸びるバー */
+.steps li.is-complete::after {
+  background-color: #54834d;
+}
+
+/* 丸い数字 */
+.steps .step-number {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #c7b99c;
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* 現在のステップ */
+.steps li.is-current .step-number {
+  background-color: #54834d;
+  color: #ffffff;
+}
+
+/* 完了したステップ */
+.steps li.is-complete .step-number {
+  background-color: #54834d;
+  color: #ffffff;
+}
+
+/* 現在のステップ名 */
+.steps li.is-current {
+  color: #54834d;
+  font-weight: 700;
+}
+
 
 @media (max-width: 600px) {
   .review-list > div,

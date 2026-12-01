@@ -72,7 +72,7 @@ export function SellPage() {
   };
 
   return (
-    <div className="narrow-page page-stack">
+    <div className="narrow-page page-stack sell-page">
       <StepIndicator
         steps={['商品情報', '内容確認', 'Minecraft同期', '完了']}
         currentStep={1}
@@ -81,7 +81,6 @@ export function SellPage() {
 
       <PageHeader
         title="商品を出品する"
-        description="商品の基本情報を入力してください。"
       />
 
       <form className="panel listing-form" onSubmit={handleSubmit}>
