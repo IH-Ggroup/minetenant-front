@@ -79,9 +79,7 @@ export function SellPage() {
         label="商品出品"
       />
 
-      <PageHeader
-        title="商品を出品する"
-      />
+      <PageHeader title="商品を出品する" />
 
       <form className="panel listing-form" onSubmit={handleSubmit}>
         <div className="form-stack">

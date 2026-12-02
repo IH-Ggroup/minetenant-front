@@ -545,10 +545,9 @@
   box-sizing: border-box;
 }
 
-.input{
+.input {
   border: 2px solid #b5ac9e;
   color: #806b55;
-
 }
 /* フォーカス時 */
 .input:focus {
@@ -556,11 +555,11 @@
   outline: none;
 }
 /* プレースホルダ */
-.input::placeholder{
+.input::placeholder {
   color: #a39787;
 }
 
-.textarea{
+.textarea {
   border: 2px solid #b5ac9e;
   color: #806b55;
 }
@@ -570,11 +569,11 @@
   outline: none;
 }
 /* プレースホルダ */
-.textarea::placeholder{
+.textarea::placeholder {
   color: #a39787;
 }
 
-.select{
+.select {
   border: 2px solid #b5ac9e;
   color: #806b55;
 }
@@ -584,11 +583,11 @@
   outline: none;
 }
 /* プレースホルダ */
-.select::placeholder{
+.select::placeholder {
   color: #a39787;
 }
 
-.form-actions button{
+.form-actions button {
   margin: 32px auto 0 auto;
 }
 
@@ -689,7 +688,6 @@
   color: #54834d;
   font-weight: 700;
 }
-
 
 @media (max-width: 600px) {
   .review-list > div,
