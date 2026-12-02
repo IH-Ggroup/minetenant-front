@@ -533,7 +533,7 @@
 /* 出品画面全体 */
 .sell-page {
   width: 100%;
-  max-width: 680;
+  max-width: 680px;
   margin: 0 auto;
   padding-bottom: 100px;
 }
