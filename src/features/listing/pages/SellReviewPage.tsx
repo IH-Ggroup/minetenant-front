@@ -95,7 +95,7 @@ export function SellReviewPage() {
   };
 
   return (
-    <div className="narrow-page page-stack">
+    <div className="narrow-page page-stack sell-page">
       <StepIndicator
         steps={['商品情報', '内容確認', 'Minecraft同期', '完了']}
         currentStep={2}
@@ -140,23 +140,19 @@ export function SellReviewPage() {
             {error}
           </div>
         ) : null}
-
-        <div className="review-actions">
-          <ButtonLink to={paths.sell} variant="secondary">
-            <ArrowLeft size={16} aria-hidden="true" />
-            修正する
-          </ButtonLink>
-
-          <Button
-            type="button"
-            isLoading={isPublishing}
-            onClick={handlePublish}
-          >
-            出品する
-            <ArrowRight size={18} aria-hidden="true" />
-          </Button>
-        </div>
       </section>
+
+      <div className="review-actions">
+        <ButtonLink to={paths.sell} variant="secondary" className="button-edit">
+          <ArrowLeft size={16} aria-hidden="true" />
+          修正する
+        </ButtonLink>
+
+        <Button type="button" isLoading={isPublishing} onClick={handlePublish}>
+          出品する
+          <ArrowRight size={18} aria-hidden="true" />
+        </Button>
+      </div>
     </div>
   );
 }
