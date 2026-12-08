@@ -140,25 +140,19 @@ export function SellReviewPage() {
             {error}
           </div>
         ) : null}
-
       </section>
 
-        <div className="review-actions">
-          <ButtonLink to={paths.sell} variant="secondary" className="button-edit">
-            <ArrowLeft size={16} aria-hidden="true" />
-            修正する
-          </ButtonLink>
+      <div className="review-actions">
+        <ButtonLink to={paths.sell} variant="secondary" className="button-edit">
+          <ArrowLeft size={16} aria-hidden="true" />
+          修正する
+        </ButtonLink>
 
-          <Button
-            type="button"
-            isLoading={isPublishing}
-            onClick={handlePublish}
-          >
-            出品する
-            <ArrowRight size={18} aria-hidden="true" />
-          </Button>
-        </div>
-
+        <Button type="button" isLoading={isPublishing} onClick={handlePublish}>
+          出品する
+          <ArrowRight size={18} aria-hidden="true" />
+        </Button>
+      </div>
     </div>
   );
 }

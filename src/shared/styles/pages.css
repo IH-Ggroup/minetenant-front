@@ -599,7 +599,6 @@
   border-bottom: none;
 }
 
-
 /* ==========================
    出品確認画面
 ========================== */
@@ -688,7 +687,7 @@
   margin: 32px auto 0;
 }
 
-.button-edit{
+.button-edit {
   padding: 6px 12px;
 }
 
