@@ -161,7 +161,7 @@ export function CheckoutPage() {
       <nav className="breadcrumbs back-link" aria-label="パンくず">
         <Link to={paths.product(product.id)}>
           <ArrowLeft size={16} aria-hidden="true" />
-          ←　商品詳細へ戻る
+          商品詳細へ戻る
         </Link>
       </nav>
 
@@ -191,7 +191,7 @@ export function CheckoutPage() {
 
       <form className="checkout-grid" onSubmit={handleSubmit}>
         <section className="panel checkout-form-panel">
-          <div className='info-grid'>
+          <div className="info-grid">
             <div className="panel__heading">
               <h2>お届け先</h2>
             </div>
@@ -250,7 +250,7 @@ export function CheckoutPage() {
 
           <div className="panel__divider" />
 
-          <div className='info-grid'>
+          <div className="info-grid">
             <div className="panel__heading">
               <h2>お支払い方法</h2>
             </div>
@@ -283,9 +283,7 @@ export function CheckoutPage() {
             </div>
 
             <div className="order-summary__details">
-              <strong className="order-summary__name">
-                {product.name}
-              </strong>
+              <strong className="order-summary__name">{product.name}</strong>
 
               <dl>
                 <div>
@@ -311,7 +309,6 @@ export function CheckoutPage() {
               内容を確認する
             </Button>
           </div>
-
         </aside>
       </form>
     </div>

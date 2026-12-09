@@ -694,14 +694,14 @@
 /* ==========================
    購入情報画面
 ========================== */
-.back-link{
+.back-link {
   margin-bottom: 40px;
 }
 .panel__divider {
   margin: 16px 0;
   border-top: 1px solid #c7b99c;
 }
-.info-grid{
+.info-grid {
   margin-bottom: 26px;
 }
 
@@ -712,7 +712,7 @@
 }
 
 /* 購入画面：ラジオボタンの色 */
-.payment-option input[type="radio"] {
+.payment-option input[type='radio'] {
   accent-color: #54834d;
 }
 
