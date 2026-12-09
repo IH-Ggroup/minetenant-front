@@ -157,7 +157,14 @@ export function CheckoutPage() {
   };
 
   return (
-    <div className="narrow-page page-stack">
+    <div className="narrow-page page-stack sell-page">
+      <nav className="breadcrumbs back-link" aria-label="パンくず">
+        <Link to={paths.product(product.id)}>
+          <ArrowLeft size={16} aria-hidden="true" />
+          ←　商品詳細へ戻る
+        </Link>
+      </nav>
+
       <StepIndicator
         steps={['購入情報', '内容確認', '完了']}
         currentStep={1}
@@ -165,11 +172,6 @@ export function CheckoutPage() {
       />
 
       <div className="checkout-heading">
-        <Link to={paths.product(product.id)}>
-          <ArrowLeft size={16} aria-hidden="true" />
-          商品詳細へ戻る
-        </Link>
-
         <h1>購入情報</h1>
       </div>
 
@@ -189,116 +191,127 @@ export function CheckoutPage() {
 
       <form className="checkout-grid" onSubmit={handleSubmit}>
         <section className="panel checkout-form-panel">
-          <div className="panel__heading">
-            <h2>お届け先</h2>
-          </div>
+          <div className='info-grid'>
+            <div className="panel__heading">
+              <h2>お届け先</h2>
+            </div>
 
-          <div className="form-grid form-grid--two">
+            <div className="form-grid form-grid--two">
+              <label className="field">
+                <span className="field__label">お名前</span>
+                <input
+                  className="input"
+                  value={draft.name}
+                  onChange={(event) =>
+                    setDraft((current) => ({
+                      ...current,
+                      name: event.target.value,
+                    }))
+                  }
+                  type="text"
+                  required
+                />
+              </label>
+
+              <label className="field">
+                <span className="field__label">郵便番号</span>
+                <input
+                  className="input"
+                  value={draft.postalCode}
+                  onChange={(event) =>
+                    setDraft((current) => ({
+                      ...current,
+                      postalCode: event.target.value,
+                    }))
+                  }
+                  inputMode="numeric"
+                  type="text"
+                  required
+                />
+              </label>
+            </div>
+
             <label className="field">
-              <span className="field__label">お名前</span>
+              <span className="field__label">住所</span>
               <input
                 className="input"
-                value={draft.name}
+                value={draft.address}
                 onChange={(event) =>
                   setDraft((current) => ({
                     ...current,
-                    name: event.target.value,
+                    address: event.target.value,
                   }))
                 }
                 type="text"
                 required
               />
             </label>
-
-            <label className="field">
-              <span className="field__label">郵便番号</span>
-              <input
-                className="input"
-                value={draft.postalCode}
-                onChange={(event) =>
-                  setDraft((current) => ({
-                    ...current,
-                    postalCode: event.target.value,
-                  }))
-                }
-                inputMode="numeric"
-                type="text"
-                required
-              />
-            </label>
           </div>
-
-          <label className="field">
-            <span className="field__label">住所</span>
-            <input
-              className="input"
-              value={draft.address}
-              onChange={(event) =>
-                setDraft((current) => ({
-                  ...current,
-                  address: event.target.value,
-                }))
-              }
-              type="text"
-              required
-            />
-          </label>
 
           <div className="panel__divider" />
 
-          <div className="panel__heading">
-            <h2>お支払い方法</h2>
+          <div className='info-grid'>
+            <div className="panel__heading">
+              <h2>お支払い方法</h2>
+            </div>
+
+            <label className="payment-option">
+              <input type="radio" name="payment" defaultChecked />
+
+              <span className="payment-option__icon" aria-hidden="true">
+                <CreditCard size={20} />
+              </span>
+
+              <span>
+                <strong>デモ決済</strong>
+              </span>
+            </label>
           </div>
-
-          <label className="payment-option">
-            <input type="radio" name="payment" defaultChecked />
-
-            <span className="payment-option__icon" aria-hidden="true">
-              <CreditCard size={20} />
-            </span>
-
-            <span>
-              <strong>デモ決済</strong>
-            </span>
-          </label>
         </section>
 
-        <aside className="panel order-summary">
+        <aside className="order-summary-panel">
           <h2>注文内容</h2>
 
-          <div className="order-summary__product">
-            <ProductVisual
-              theme={product.theme}
-              emoji={product.emoji}
-              name={product.name}
-              compact
-            />
+          <div className="order-summary__content">
+            <div className="order-summary__visual">
+              <ProductVisual
+                theme={product.theme}
+                emoji={product.emoji}
+                name={product.name}
+                compact
+              />
+            </div>
 
-            <div>
-              <strong>{product.name}</strong>
+            <div className="order-summary__details">
+              <strong className="order-summary__name">
+                {product.name}
+              </strong>
+
+              <dl>
+                <div>
+                  <dt>商品</dt>
+                  <dd>{formatPrice(product.price)}</dd>
+                </div>
+
+                <div>
+                  <dt>送料</dt>
+                  <dd>デモのため無料</dd>
+                </div>
+
+                <div className="order-summary__total">
+                  <dt>合計</dt>
+                  <dd>{formatPrice(product.price)}</dd>
+                </div>
+              </dl>
             </div>
           </div>
 
-          <dl>
-            <div>
-              <dt>商品</dt>
-              <dd>{formatPrice(product.price)}</dd>
-            </div>
+          <div className="form-actions">
+            <Button type="submit" disabled={cannotPurchase}>
+              内容を確認する
+            </Button>
+          </div>
 
-            <div>
-              <dt>送料</dt>
-              <dd>デモのため無料</dd>
-            </div>
-
-            <div className="order-summary__total">
-              <dt>合計</dt>
-              <dd>{formatPrice(product.price)}</dd>
-            </div>
-          </dl>
-
-          <Button type="submit" fullWidth disabled={cannotPurchase}>
-            内容を確認する
-          </Button>
         </aside>
       </form>
     </div>
