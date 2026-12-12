@@ -1,6 +1,6 @@
-import { ArrowLeft, Package } from 'lucide-react';
+import { Package } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import {
   getProduct,
@@ -171,18 +171,16 @@ export function CheckoutReviewPage() {
   return (
     <div className="narrow-page page-stack sell-page">
       <div className="checkout-heading">
-
-      <StepIndicator
-        steps={['購入情報', '内容確認', '完了']}
-        currentStep={2}
-        label="購入手続き"
-      />
+        <StepIndicator
+          steps={['購入情報', '内容確認', '完了']}
+          currentStep={2}
+          label="購入手続き"
+        />
 
         <h1>購入内容の確認</h1>
       </div>
 
       <section className="panel review-panel">
-
         <div className="review-product">
           <div className="review-product__visual">
             <ProductVisual
