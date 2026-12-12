@@ -118,3 +118,34 @@ export interface StoreGrowth {
   maxLevel: number;
   isMaxLevel: boolean;
 }
+
+export type BuildJobKind = 'initial_build' | 'level_upgrade';
+
+export type BuildJobStatus = 'waiting' | 'processing' | 'completed' | 'failed';
+
+export type BuildJobFailureCode =
+  | 'TEMPLATE_NOT_AVAILABLE'
+  | 'PLOT_NOT_REGISTERED'
+  | 'PLOT_NOT_READY'
+  | 'WORLD_APPLY_FAILED'
+  | 'SERVER_STATE_CONFLICT'
+  | 'LEASE_RETRY_EXHAUSTED';
+
+export interface BuildJobView {
+  id: string;
+  kind: BuildJobKind;
+  targetLevel: number;
+  templateName: string;
+  status: BuildJobStatus;
+  failureCode: BuildJobFailureCode | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface BuildJobOverview {
+  storeLevel: number;
+  builtLevel: number;
+  nextBuildableLevel: number | null;
+  canRequestBuild: boolean;
+  job: BuildJobView | null;
+}
