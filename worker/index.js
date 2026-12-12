@@ -14,6 +14,11 @@ const ROUTES = [
   [new RegExp(`^/api/v1/products/${RESOURCE_ID}/purchases$`), ['POST']],
   [new RegExp(`^/api/v1/stores/${RESOURCE_ID}(/dashboard)?$`), ['GET', 'HEAD']],
   [/^\/api\/v1\/transactions$/, ['GET', 'HEAD']],
+  [/^\/api\/v1\/minecraft-links\/codes$/, ['POST']],
+  [
+    /^\/api\/v1\/minecraft-links\/codes\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
+    ['GET', 'HEAD'],
+  ],
 ];
 
 function privateHeaders() {
