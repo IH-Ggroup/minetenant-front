@@ -169,36 +169,34 @@ export function CheckoutReviewPage() {
   };
 
   return (
-    <div className="narrow-page page-stack">
+    <div className="narrow-page page-stack sell-page">
+      <div className="checkout-heading">
+
       <StepIndicator
         steps={['購入情報', '内容確認', '完了']}
         currentStep={2}
         label="購入手続き"
       />
 
-      <div className="checkout-heading">
-        <Link to={paths.checkout(product.id)}>
-          <ArrowLeft size={16} aria-hidden="true" />
-          入力画面へ戻る
-        </Link>
-
         <h1>購入内容の確認</h1>
       </div>
 
       <section className="panel review-panel">
-        <div className="review-product">
-          <ProductVisual
-            theme={product.theme}
-            emoji={product.emoji}
-            name={product.name}
-            compact
-          />
 
-          <div>
-            <h2>{product.name}</h2>
+        <div className="review-product">
+          <div className="review-product__visual">
+            <ProductVisual
+              theme={product.theme}
+              emoji={product.emoji}
+              name={product.name}
+              compact
+            />
           </div>
 
-          <strong>{formatPrice(product.price)}</strong>
+          <div className="review-product__details">
+            <h2>{product.name}</h2>
+            <strong>{formatPrice(product.price)}</strong>
+          </div>
         </div>
 
         <dl className="review-list">
