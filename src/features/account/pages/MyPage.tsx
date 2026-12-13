@@ -100,6 +100,10 @@ export function MyPage() {
         </div>
 
         <div className="review-actions">
+          <ButtonLink to={paths.minecraftLink} variant="secondary">
+            Minecraft連携
+          </ButtonLink>
+
           {activeUser.storeId !== null && (
             <>
               <ButtonLink
