@@ -65,6 +65,55 @@ describe('Cloudflare same-origin Hono bridge', () => {
   });
 
   it.each([
+    ['/api/v1/minecraft-links/codes', 'POST', 201],
+    [
+      '/api/v1/minecraft-links/codes/9dc797a3-c48d-4a87-bf5a-b0be676dc723',
+      'GET',
+      200,
+    ],
+  ])(
+    'forwards the Minecraft link route %s %s',
+    async (path, method, status) => {
+      const fetcher = vi.fn(async () =>
+        json({ data: { status: 'pending' } }, { status }),
+      );
+      const response = await handleRequest(
+        request(path, { method, headers: { Origin: FRONTEND } }),
+        env(),
+        fetcher,
+      );
+
+      expect(response.status).toBe(status);
+      expect(fetcher).toHaveBeenCalledOnce();
+      const [target] = fetcher.mock.calls[0];
+      expect(new URL(target).pathname).toBe(path);
+    },
+  );
+
+  it.each([
+    ['/api/v1/minecraft-links/codes', 'GET', 'POST'],
+    [
+      '/api/v1/minecraft-links/codes/9dc797a3-c48d-4a87-bf5a-b0be676dc723',
+      'POST',
+      'GET, HEAD',
+    ],
+  ])(
+    'rejects unsupported methods for link route %s',
+    async (path, method, allow) => {
+      const fetcher = vi.fn();
+      const response = await handleRequest(
+        request(path, { method, headers: { Origin: FRONTEND } }),
+        env(),
+        fetcher,
+      );
+
+      expect(response.status).toBe(405);
+      expect(response.headers.get('Allow')).toBe(allow);
+      expect(fetcher).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([
     undefined,
     'http://demo-tunnel.trycloudflare.com',
     'https://localhost',
