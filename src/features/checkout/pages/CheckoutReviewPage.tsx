@@ -219,7 +219,11 @@ export function CheckoutReviewPage() {
         )}
 
         <div className="review-actions">
-          <ButtonLink to={paths.checkout(product.id)} variant="secondary" className="button-edit">
+          <ButtonLink
+            to={paths.checkout(product.id)}
+            variant="secondary"
+            className="button-edit"
+          >
             修正する
           </ButtonLink>
 
