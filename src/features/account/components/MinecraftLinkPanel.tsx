@@ -2,11 +2,7 @@ import { paths } from '@/app/paths';
 import { Button, ButtonLink } from '@/shared/ui/Button';
 
 export type MinecraftLinkStatus =
-  | 'not_started'
-  | 'waiting'
-  | 'completed'
-  | 'expired'
-  | 'failed';
+  'not_started' | 'waiting' | 'completed' | 'expired' | 'failed';
 
 type MinecraftLinkPanelProps = {
   status: MinecraftLinkStatus;
