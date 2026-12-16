@@ -149,3 +149,16 @@ export interface BuildJobOverview {
   canRequestBuild: boolean;
   job: BuildJobView | null;
 }
+
+export interface MinecraftLinkCodeIssued {
+  codeId: string;
+  code: string;
+  status: 'pending';
+  expiresAt: string;
+}
+
+export interface MinecraftLinkCodeStatus {
+  codeId: string;
+  status: 'pending' | 'linked' | 'expired';
+  expiresAt: string;
+}
