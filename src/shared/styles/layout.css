@@ -23,6 +23,7 @@
   padding: 7px;
   margin-block: 8px;
   font-size: var(--size-detail);
+  z-index: 1000;
 }
 
 .main-nav__link {
