@@ -7,6 +7,7 @@ import {
 import { AppRouterRoot } from '@/app/AppRouterRoot';
 import { paths } from '@/app/paths';
 import { MyPage } from '@/features/account/pages/MyPage';
+import { MinecraftLinkPage } from '@/features/account/pages/MinecraftLinkPage';
 import { StoreManagePage } from '@/features/account/pages/StoreManagePage';
 import { StorePage } from '@/features/account/pages/StorePage';
 import { AuthPage } from '@/features/auth/pages/AuthPage';
@@ -60,6 +61,10 @@ export const routeObjects: RouteObject[] = [
                 element: <PurchaseCompletePage />,
               },
               { path: 'mypage', element: <MyPage /> },
+              {
+                path: 'mypage/minecraft-link',
+                element: <MinecraftLinkPage />,
+              },
               {
                 element: <RequireStore />,
                 children: [

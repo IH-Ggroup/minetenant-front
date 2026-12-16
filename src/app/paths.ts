@@ -9,6 +9,7 @@ export const paths = {
   purchaseComplete: (transactionId: string) =>
     `/purchases/${transactionId}/complete`,
   myPage: '/mypage',
+  minecraftLink: '/mypage/minecraft-link',
   sell: '/sell',
   sellReview: '/sell/review',
   sellSync: (productId: string) => `/sell/sync/${productId}`,
