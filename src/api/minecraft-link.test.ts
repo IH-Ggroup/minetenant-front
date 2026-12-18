@@ -19,7 +19,6 @@ beforeEach(async () => {
   document.cookie = 'XSRF-TOKEN=test-token; Path=/';
   minecraftLink = await import('./minecraft-link');
 });
-
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.unstubAllEnvs();
@@ -32,12 +31,6 @@ describe('Minecraft Link API', () => {
     code: '7KMQ-3RWP-A9TX',
     status: 'pending',
     expiresAt: '2026-11-24T02:10:00.000000Z',
-  };
-
-  const status = {
-    codeId: issued.codeId,
-    status: 'linked',
-    expiresAt: issued.expiresAt,
   };
 
   it('連携コードをPOSTで発行する', async () => {
@@ -71,7 +64,7 @@ describe('Minecraft Link API', () => {
     );
   });
 
-  it('不正な発行コードを拒否する', async () => {
+  it('不正なコード形式を拒否する', async () => {
     fetchMock.mockResolvedValue(
       jsonResponse(
         {
@@ -86,78 +79,62 @@ describe('Minecraft Link API', () => {
     });
   });
 
-  it('状態を正しいURLへGETする', async () => {
-    fetchMock.mockResolvedValue(jsonResponse({ data: status }));
-
-    await minecraftLink.getMinecraftLinkCodeStatus(issued.codeId);
-
-    expect(fetchMock.mock.calls[0][0]).toBe(
-      `${BASE_URL}/minecraft-links/codes/${issued.codeId}`,
-    );
-
-    const request = fetchMock.mock.calls[0][1]!;
-
-    expect(request).toMatchObject({
-      method: 'GET',
-      credentials: 'include',
-    });
-
-    expect(new Headers(request.headers).get('X-XSRF-TOKEN')).toBeNull();
-  });
-
-  it.each(['pending', 'linked', 'expired'] as const)(
-    '%s状態を取得できる',
-    async (linkStatus) => {
-      const result = { ...status, status: linkStatus };
-
-      fetchMock.mockResolvedValue(jsonResponse({ data: result }));
-
-      await expect(
-        minecraftLink.getMinecraftLinkCodeStatus(issued.codeId),
-      ).resolves.toEqual(result);
-    },
-  );
-
-  it('不正なcodeIdをAPI送信前に拒否する', async () => {
-    await expect(
-      minecraftLink.getMinecraftLinkCodeStatus('invalid-id'),
-    ).rejects.toMatchObject({
-      status: 404,
-      code: 'MINECRAFT_LINK_CODE_NOT_FOUND',
-    });
-
-    expect(fetchMock).not.toHaveBeenCalled();
-  });
-
-  it('未知のstatusをINVALID_RESPONSEとして拒否する', async () => {
-    fetchMock.mockResolvedValue(
-      jsonResponse({
-        data: { ...status, status: 'unknown' },
-      }),
-    );
-
-    await expect(
-      minecraftLink.getMinecraftLinkCodeStatus(issued.codeId),
-    ).rejects.toMatchObject({
-      code: 'INVALID_RESPONSE',
-    });
-  });
-
   it('不正なcodeIdを含むレスポンスを拒否する', async () => {
     fetchMock.mockResolvedValue(
-      jsonResponse({
-        data: { ...status, codeId: 'invalid-id' },
-      }),
+      jsonResponse(
+        {
+          data: { ...issued, codeId: 'invalid-id' },
+        },
+        201,
+      ),
     );
 
-    await expect(
-      minecraftLink.getMinecraftLinkCodeStatus(issued.codeId),
-    ).rejects.toMatchObject({
+    await expect(minecraftLink.issueMinecraftLinkCode()).rejects.toMatchObject({
       code: 'INVALID_RESPONSE',
     });
   });
 
-  it('APIエラーのstatusを保持する', async () => {
+  it('pending以外のstatusを拒否する', async () => {
+    fetchMock.mockResolvedValue(
+      jsonResponse(
+        {
+          data: { ...issued, status: 'linked' },
+        },
+        201,
+      ),
+    );
+
+    await expect(minecraftLink.issueMinecraftLinkCode()).rejects.toMatchObject({
+      code: 'INVALID_RESPONSE',
+    });
+  });
+
+  it('不正な有効期限を拒否する', async () => {
+    fetchMock.mockResolvedValue(
+      jsonResponse(
+        {
+          data: { ...issued, expiresAt: 'invalid-date' },
+        },
+        201,
+      ),
+    );
+
+    await expect(minecraftLink.issueMinecraftLinkCode()).rejects.toMatchObject({
+      code: 'INVALID_RESPONSE',
+    });
+  });
+
+  it('dataがないレスポンスを拒否する', async () => {
+    fetchMock.mockResolvedValue(
+      jsonResponse({ message: 'Invalid response' }, 201),
+    );
+
+    await expect(minecraftLink.issueMinecraftLinkCode()).rejects.toMatchObject({
+      code: 'INVALID_RESPONSE',
+    });
+  });
+
+  it('409のAPIエラーを保持する', async () => {
     fetchMock.mockResolvedValue(
       jsonResponse(
         {
@@ -176,20 +153,34 @@ describe('Minecraft Link API', () => {
     expect(fetchMock).toHaveBeenCalledOnce();
   });
 
-  it.each([401, 419, 429, 500])(
-    '%iエラーを自動再送せず保持する',
-    async (httpStatus) => {
-      fetchMock.mockResolvedValue(
-        jsonResponse({ message: 'API error' }, httpStatus),
-      );
+  it.each([
+    [401, '未ログイン'],
+    [419, 'CSRF不一致'],
+    [422, 'リクエスト不正'],
+    [429, 'リクエスト過多'],
+    [500, 'サーバーエラー'],
+  ])('%iエラーを自動再送せず保持する', async (httpStatus) => {
+    fetchMock.mockResolvedValue(
+      jsonResponse({ message: 'API error' }, httpStatus),
+    );
 
-      await expect(
-        minecraftLink.issueMinecraftLinkCode(),
-      ).rejects.toMatchObject({
-        status: httpStatus,
-      });
+    await expect(minecraftLink.issueMinecraftLinkCode()).rejects.toMatchObject({
+      status: httpStatus,
+    });
 
-      expect(fetchMock).toHaveBeenCalledOnce();
-    },
-  );
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
+  it('通信失敗をNETWORK_ERRORとして呼び出し元へ伝える', async () => {
+    fetchMock.mockRejectedValue(new TypeError('Failed to fetch'));
+
+    await expect(minecraftLink.issueMinecraftLinkCode()).rejects.toMatchObject({
+      status: 0,
+      code: 'NETWORK_ERROR',
+      message:
+        'APIに接続できません。ネットワークやサーバーの起動状態を確認してください。',
+    });
+
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
 });

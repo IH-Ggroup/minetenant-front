@@ -156,9 +156,3 @@ export interface MinecraftLinkCodeIssued {
   status: 'pending';
   expiresAt: string;
 }
-
-export interface MinecraftLinkCodeStatus {
-  codeId: string;
-  status: 'pending' | 'linked' | 'expired';
-  expiresAt: string;
-}
