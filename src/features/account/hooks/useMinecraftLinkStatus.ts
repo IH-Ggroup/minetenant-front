@@ -6,7 +6,7 @@ import {
   type MinecraftLinkCodeStatusValue,
 } from '@/api/minecraft-link';
 
-const POLLING_INTERVAL = 3000; //3秒間隔
+const POLLING_INTERVAL = 3000;
 
 type LinkStatusState = {
   codeId: string;
