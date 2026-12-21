@@ -5,8 +5,8 @@ import { issueMinecraftLinkCode } from '@/api/minecraft-link';
 import type { MinecraftLinkCodeIssued } from '@/domain/models';
 import { ButtonLink } from '@/shared/ui/Button';
 import { PageHeader } from '@/shared/ui/PageHeader';
-
-import { MinecraftLinkPanel } from '../components/MinecraftLinkPanel';
+import { useMinecraftLinkStatus } from '@/features/account/hooks/useMinecraftLinkStatus';
+import { MinecraftLinkPanel } from '@/features/account/components/MinecraftLinkPanel';
 
 function errorMessage(error: unknown): string {
   if (typeof error === 'object' && error !== null && 'status' in error) {
@@ -37,6 +37,7 @@ export function MinecraftLinkPage() {
   const [issuedCode, setIssuedCode] = useState<MinecraftLinkCodeIssued | null>(
     null,
   );
+  const linkStatus = useMinecraftLinkStatus(issuedCode?.codeId ?? null);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -68,11 +69,19 @@ export function MinecraftLinkPage() {
       <PageHeader title="Minecraft連携" />
 
       <MinecraftLinkPanel
-        status={issuedCode ? 'waiting' : 'not_started'}
-        code={issuedCode?.code}
+        status={
+          !issuedCode
+            ? 'not_started'
+            : linkStatus.status === 'linked'
+              ? 'linked'
+              : linkStatus.status === 'expired'
+                ? 'expired'
+                : 'waiting'
+        }
+        code={linkStatus.status === 'linked' ? undefined : issuedCode?.code}
         expiresAt={issuedCode?.expiresAt}
         loading={loading}
-        error={error}
+        error={linkStatus.error ?? error}
         onStart={startLink}
       />
 

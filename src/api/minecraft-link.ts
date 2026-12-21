@@ -55,3 +55,47 @@ export async function issueMinecraftLinkCode(): Promise<MinecraftLinkCodeIssued>
 
   return validateIssuedCode(result);
 }
+export type MinecraftLinkCodeStatusValue = 'pending' | 'linked' | 'expired';
+
+export type MinecraftLinkCodeStatus = {
+  codeId: string;
+  status: MinecraftLinkCodeStatusValue;
+  expiresAt: string;
+};
+
+function validateCodeStatus(
+  value: unknown,
+  expectedCodeId: string,
+): MinecraftLinkCodeStatus {
+  if (!isRecord(value)) return invalidResponse();
+
+  const { codeId, status, expiresAt } = value;
+
+  if (
+    typeof codeId !== 'string' ||
+    !UUID_V4_PATTERN.test(codeId) ||
+    codeId !== expectedCodeId ||
+    (status !== 'pending' && status !== 'linked' && status !== 'expired') ||
+    !isValidDate(expiresAt)
+  ) {
+    return invalidResponse();
+  }
+
+  return { codeId, status, expiresAt };
+}
+
+/** 発行済みMinecraft連携コードの状態を取得する。 */
+export async function getMinecraftLinkCodeStatus(
+  codeId: string,
+  signal?: AbortSignal,
+): Promise<MinecraftLinkCodeStatus> {
+  const result = await apiRequest<unknown>(
+    `/minecraft-links/codes/${encodeURIComponent(codeId)}`,
+    {
+      method: 'GET',
+      signal,
+    },
+  );
+
+  return validateCodeStatus(result, codeId);
+}

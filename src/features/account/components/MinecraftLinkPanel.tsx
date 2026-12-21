@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Button } from '@/shared/ui/Button';
 
-export type MinecraftLinkStatus = 'not_started' | 'waiting';
+export type MinecraftLinkStatus =
+  'not_started' | 'waiting' | 'linked' | 'expired';
 
 type MinecraftLinkPanelProps = {
   status: MinecraftLinkStatus;
@@ -22,6 +23,16 @@ const statusContents = {
     title: '連携コード発行完了',
     message: 'Minecraft連携コードが発行されました。',
     action: 'Minecraft連携を開始する',
+  },
+  linked: {
+    title: 'Minecraft連携完了',
+    message: 'Minecraftアカウントとの連携が完了しました。',
+    action: 'Minecraft連携完了',
+  },
+  expired: {
+    title: '連携コード期限切れ',
+    message: 'Minecraft連携コードの有効期限が切れました。',
+    action: 'Minecraft連携コードの期限が切れています。',
   },
 } satisfies Record<
   MinecraftLinkStatus,

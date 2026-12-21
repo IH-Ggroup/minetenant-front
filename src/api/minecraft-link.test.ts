@@ -183,4 +183,48 @@ describe('Minecraft Link API', () => {
 
     expect(fetchMock).toHaveBeenCalledOnce();
   });
+  it('連携状態をGETで取得する', async () => {
+    const status = {
+      codeId: issued.codeId,
+      status: 'linked',
+      expiresAt: issued.expiresAt,
+    };
+
+    fetchMock.mockResolvedValue(jsonResponse({ data: status }, 200));
+
+    await expect(
+      minecraftLink.getMinecraftLinkCodeStatus(issued.codeId),
+    ).resolves.toEqual(status);
+
+    expect(fetchMock.mock.calls[0][0]).toBe(
+      `${BASE_URL}/minecraft-links/codes/${issued.codeId}`,
+    );
+
+    expect(fetchMock.mock.calls[0][1]).toMatchObject({
+      method: 'GET',
+      credentials: 'include',
+    });
+  });
+
+  it.each(['pending', 'linked', 'expired'] as const)(
+    '%sの状態を取得できる',
+    async (status) => {
+      fetchMock.mockResolvedValue(
+        jsonResponse(
+          {
+            data: {
+              codeId: issued.codeId,
+              status,
+              expiresAt: issued.expiresAt,
+            },
+          },
+          200,
+        ),
+      );
+
+      await expect(
+        minecraftLink.getMinecraftLinkCodeStatus(issued.codeId),
+      ).resolves.toMatchObject({ status });
+    },
+  );
 });
