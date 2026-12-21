@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Button } from '@/shared/ui/Button';
 
 export type MinecraftLinkStatus = 'not_started' | 'waiting';
@@ -40,10 +41,27 @@ export function MinecraftLinkPanel({
   onStart,
 }: MinecraftLinkPanelProps) {
   const content = statusContents[status];
+  const [copyMessage, setCopyMessage] = useState('');
 
   const formattedExpiry = expiresAt
     ? new Date(expiresAt).toLocaleString('ja-JP')
     : null;
+  const handleCopy = async () => {
+    if (!code) return;
+
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error('Clipboard API is unavailable');
+      }
+
+      await navigator.clipboard.writeText(code);
+      setCopyMessage('連携コードをコピーしました。');
+    } catch {
+      setCopyMessage(
+        'コピーできませんでした。コードを手動でコピーしてください。',
+      );
+    }
+  };
 
   return (
     <section className="panel page-stack">
@@ -55,6 +73,12 @@ export function MinecraftLinkPanel({
           <p>以下のコードをMinecraftで使用してください。</p>
           <p aria-label="Minecraft連携コード">
             <strong>{code}</strong>
+          </p>
+          <Button type="button" variant="primary" onClick={handleCopy}>
+            連携コードをコピー
+          </Button>
+          <p role="status" aria-live="polite">
+            {copyMessage}
           </p>
           {formattedExpiry && <p>有効期限：{formattedExpiry}</p>}
         </div>
