@@ -1,11 +1,16 @@
-import { paths } from '@/app/paths';
-import { Button, ButtonLink } from '@/shared/ui/Button';
+import { useState } from 'react';
+import { Button } from '@/shared/ui/Button';
 
 export type MinecraftLinkStatus =
-  'not_started' | 'waiting' | 'completed' | 'expired' | 'failed';
+  'not_started' | 'waiting' | 'linked' | 'expired';
 
 type MinecraftLinkPanelProps = {
   status: MinecraftLinkStatus;
+  code?: string;
+  expiresAt?: string;
+  loading?: boolean;
+  error?: string | null;
+  onStart?: () => void;
 };
 
 const statusContents = {
@@ -13,36 +18,21 @@ const statusContents = {
     title: 'Minecraft未連携',
     message: 'Minecraftアカウントとの連携はまだ行われていません。',
     action: 'Minecraft連携を開始する',
-    actionType: 'disabled',
-    note: '連携開始機能は現在利用できません。',
   },
   waiting: {
-    title: '連携を確認しています',
-    message: '確認が完了するまで、この画面のままお待ちください。',
-    action: '連携状況を確認中...',
-    actionType: 'disabled',
-    note: '',
+    title: '連携コード発行完了',
+    message: 'Minecraft連携コードが発行されました。',
+    action: 'Minecraft連携を開始する',
   },
-  completed: {
-    title: '連携完了！',
-    message: 'Minecraftアカウントとの連携が正常に完了しています。',
-    action: 'マイページに戻る',
-    actionType: 'mypage',
-    note: '',
+  linked: {
+    title: 'Minecraft連携完了',
+    message: 'Minecraftアカウントとの連携が完了しました。',
+    action: 'Minecraft連携完了',
   },
   expired: {
-    title: '連携の有効期限切れ',
-    message: '有効期限が切れています。もう一度連携を行ってください。',
-    action: 'Minecraft連携をやり直す',
-    actionType: 'disabled',
-    note: '連携の再開始機能は現在利用できません。',
-  },
-  failed: {
-    title: '連携に失敗しました',
-    message: '正常に連携できませんでした。もう一度お試しください。',
-    action: 'もう一度連携する',
-    actionType: 'disabled',
-    note: '再試行機能は現在利用できません。',
+    title: '連携コード期限切れ',
+    message: 'Minecraft連携コードの有効期限が切れました。',
+    action: 'Minecraft連携コードの期限が切れています。',
   },
 } satisfies Record<
   MinecraftLinkStatus,
@@ -50,30 +40,68 @@ const statusContents = {
     title: string;
     message: string;
     action: string;
-    actionType: 'disabled' | 'mypage';
-    note: string;
   }
 >;
 
-export function MinecraftLinkPanel({ status }: MinecraftLinkPanelProps) {
+export function MinecraftLinkPanel({
+  status,
+  code,
+  expiresAt,
+  loading = false,
+  error,
+  onStart,
+}: MinecraftLinkPanelProps) {
   const content = statusContents[status];
+  const [copyMessage, setCopyMessage] = useState('');
+
+  const formattedExpiry = expiresAt
+    ? new Date(expiresAt).toLocaleString('ja-JP')
+    : null;
+  const handleCopy = async () => {
+    if (!code) return;
+
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error('Clipboard API is unavailable');
+      }
+
+      await navigator.clipboard.writeText(code);
+      setCopyMessage('連携コードをコピーしました。');
+    } catch {
+      setCopyMessage(
+        'コピーできませんでした。コードを手動でコピーしてください。',
+      );
+    }
+  };
 
   return (
     <section className="panel page-stack">
       <h2>{content.title}</h2>
       <p>{content.message}</p>
 
-      {content.actionType === 'mypage' ? (
-        <ButtonLink to={paths.myPage} variant="secondary">
-          {content.action}
-        </ButtonLink>
-      ) : (
-        <Button variant="primary" disabled>
-          {content.action}
+      {status === 'waiting' && code && (
+        <div className="page-stack">
+          <p>以下のコードをMinecraftで使用してください。</p>
+          <p aria-label="Minecraft連携コード">
+            <strong>{code}</strong>
+          </p>
+          <Button type="button" variant="primary" onClick={handleCopy}>
+            連携コードをコピー
+          </Button>
+          <p role="status" aria-live="polite">
+            {copyMessage}
+          </p>
+          {formattedExpiry && <p>有効期限：{formattedExpiry}</p>}
+        </div>
+      )}
+
+      {status === 'not_started' && (
+        <Button variant="primary" disabled={loading} onClick={onStart}>
+          {loading ? '発行しています...' : content.action}
         </Button>
       )}
 
-      {content.note && <p>{content.note}</p>}
+      {error && <p role="alert">{error}</p>}
     </section>
   );
 }
