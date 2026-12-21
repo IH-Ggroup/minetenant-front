@@ -6,7 +6,7 @@ import {
   type MinecraftLinkCodeStatusValue,
 } from '@/api/minecraft-link';
 
-const POLLING_INTERVAL = 3000;
+const POLLING_INTERVAL = 3000; //3秒間隔
 
 type LinkStatusState = {
   codeId: string;
@@ -14,6 +14,7 @@ type LinkStatusState = {
   error: string | null;
 };
 
+//ポーリングを停止する必要のあるエラーかの判定
 function isFatalError(error: unknown): boolean {
   if (!(error instanceof ApiError)) return false;
 
@@ -80,7 +81,7 @@ export function useMinecraftLinkStatus(codeId: string | null) {
         }, POLLING_INTERVAL);
       }
     }
-
+    //ポーリング開始
     void poll();
 
     return () => {

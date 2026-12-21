@@ -55,6 +55,7 @@ export async function issueMinecraftLinkCode(): Promise<MinecraftLinkCodeIssued>
 
   return validateIssuedCode(result);
 }
+//状態 連携待ち,連携完了,コード期限切れ
 export type MinecraftLinkCodeStatusValue = 'pending' | 'linked' | 'expired';
 
 export type MinecraftLinkCodeStatus = {
@@ -63,6 +64,7 @@ export type MinecraftLinkCodeStatus = {
   expiresAt: string;
 };
 
+//正しい値か確認
 function validateCodeStatus(
   value: unknown,
   expectedCodeId: string,
