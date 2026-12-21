@@ -46,7 +46,9 @@ export function MinecraftLinkPage() {
   const requestInProgress = useRef(false);
 
   async function startLink(): Promise<void> {
-    if (requestInProgress.current) return;
+    // 初回発行、または期限切れの場合だけ許可
+    const canIssue = !issuedCode || linkStatus.status === 'expired';
+    if (!canIssue || requestInProgress.current) return;
 
     requestInProgress.current = true;
     setLoading(true);

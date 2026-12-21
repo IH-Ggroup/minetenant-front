@@ -95,9 +95,13 @@ export function MinecraftLinkPanel({
         </div>
       )}
 
-      {status === 'not_started' && (
+      {(status === 'not_started' || status === 'expired') && (
         <Button variant="primary" disabled={loading} onClick={onStart}>
-          {loading ? '発行しています...' : content.action}
+          {loading
+            ? '発行しています...'
+            : status === 'expired'
+              ? '再発行する'
+              : content.action}
         </Button>
       )}
 
