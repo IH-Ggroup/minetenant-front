@@ -118,8 +118,12 @@ function validateBuildJobOverview(value: unknown): BuildJobOverview {
   };
 }
 
-export async function getLatestBuildJob(): Promise<BuildJobOverview> {
-  const overview = await apiRequest<unknown>('/build-jobs/latest');
+export async function getLatestBuildJob(
+  signal?: AbortSignal,
+): Promise<BuildJobOverview> {
+  const overview = await apiRequest<unknown>('/build-jobs/latest', {
+    signal,
+  });
 
   return validateBuildJobOverview(overview);
 }
